@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #0a0e17 0%, #111827 100%);
+  color: #e4e7ee;
+  min-height: 100vh;
+}
+
+/* 玻璃面板 */
+.glass-panel {
+  background: rgba(22, 27, 38, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass-sidebar {
+  background: rgba(18, 22, 32, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* 输入框 */
+.glass-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #e4e7ee;
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(107, 109, 252, 0.6);
+  box-shadow: 0 0 0 3px rgba(107, 109, 252, 0.1);
+}
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* 下拉框选项文本颜色修复 */
+.glass-input option {
+  background: #1a1f2e;
+  color: #e4e7ee;
+}
+
+/* 按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #6b6dfc, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #8b93a5;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #e4e7ee;
+}
+.btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+.btn-danger:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 状态标签 */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.status-pending  { background: rgba(139, 150, 170, 0.15); color: #8b96aa; }
+.status-progress { background: rgba(107, 109, 252, 0.15); color: #6b6dfc; }
+.status-in_progress { background: rgba(107, 109, 252, 0.15); color: #6b6dfc; }
+.status-resolved { background: rgba(34, 197, 94, 0.15);  color: #22c55e; }
+.status-closed   { background: rgba(100, 100, 110, 0.12); color: #6b7280; }
+
+/* 优先级点 */
+.priority-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+.priority-high    { background: #ef4444; }
+.priority-medium  { background: #f59e0b; }
+.priority-low     { background: #22c55e; }
+.priority-critical { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.5); }
+
+/* 表格 */
+.glass-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.glass-table th {
+  color: #8b93a5;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.glass-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: #c4cad4;
+}
+.glass-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* 头像 */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  background: rgba(107, 109, 252, 0.3);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* 统计卡片 */
+.stat-card {
+  @apply glass-panel p-5;
+  flex: 1;
+}
+.stat-card .stat-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e4e7ee;
+  font-feature-settings: "tnum";
+}
+.stat-card .stat-change {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.stat-up { color: #22c55e; }
+.stat-down { color: #ef4444; }
+
+/* 状态步骤条 */
+.status-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.step-node {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+}
+.step-line {
+  flex: 1;
+  height: 2px;
+  min-width: 40px;
+}
+.step-completed .step-node { background: #6b6dfc; color: white; }
+.step-completed .step-line  { background: #6b6dfc; }
+.step-current .step-node   { background: transparent; border: 2px solid #6b6dfc; color: #6b6dfc; box-shadow: 0 0 12px rgba(107, 109, 252, 0.5); animation: pulse-ring 2s infinite; }
+.step-current .step-line   { background: rgba(255,255,255,0.06); }
+.step-future .step-node     { background: transparent; border: 2px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.2); }
+.step-future .step-line     { background: rgba(255,255,255,0.06); }
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 12px rgba(107, 109, 252, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(107, 109, 252, 0.7); }
+}
+
+/* 拖拽上传区 */
+.dropzone {
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+.dropzone:hover, .dropzone.active {
+  border-color: rgba(107, 109, 252, 0.5);
+  background: rgba(107, 109, 252, 0.05);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* 骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 隐藏默认日期图标颜色 */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+}
