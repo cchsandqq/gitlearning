@@ -245,8 +245,13 @@ function RegisterForm({
 }: {
   onSwitchToLogin: () => void
 }) {
+  const nav = useNavigate()
+  const storeLogin = useAuthStore((s) => s.login)
   const mutation = trpc.auth.register.useMutation({
-    onSuccess: () => onSwitchToLogin(),
+    onSuccess: (data) => {
+      storeLogin(data.user, data.accessToken, data.refreshToken)
+      nav('/dashboard')
+    },
   })
 
   const handleSubmit = (e: React.FormEvent) => {

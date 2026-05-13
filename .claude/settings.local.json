@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(plan-ceo-review)",
+      "Skill(plan-eng-review)",
+      "Skill(plan-design-review)",
+      "Bash(pnpm install *)",
+      "Bash(npx tsc *)",
+      "Bash(git reset *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(pnpm db:generate)"
+    ]
+  }
+}

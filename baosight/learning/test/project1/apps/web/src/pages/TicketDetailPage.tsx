@@ -44,7 +44,9 @@ export default function TicketDetailPage() {
 
   const isAdmin = user?.role === 'ADMIN'
   const isAssignee = ticket.assigneeId === user?.id
+  const isCreator = ticket.creatorId === user?.id
   const canManage = isAdmin || isAssignee
+  const canClose = ticket.status === 'RESOLVED' && (isAdmin || isCreator)
 
   const getNextStatus = (): string | undefined => {
     const transitions: Record<string, string> = {
@@ -340,7 +342,7 @@ export default function TicketDetailPage() {
                 指派工单
               </button>
             )}
-            {canManage && ticket.status !== 'CLOSED' && (
+            {canClose && (
               <button
                 className="btn-danger"
                 style={{ width: '100%' }}

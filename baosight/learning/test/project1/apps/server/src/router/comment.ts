@@ -20,7 +20,12 @@ export const commentRouter = router({
 
   list: protectedProcedure
     .input(z.object({ ticketId: z.string() }))
-    .query(async ({ input }) => {
+    .query(async ({ ctx, input }) => {
+      const ticket = await prisma.ticket.findUnique({ where: { id: input.ticketId } })
+      if (!ticket) throw new TRPCError({ code: 'NOT_FOUND' })
+      if (ctx.user.role === 'USER' && ticket.creatorId !== ctx.user.userId) {
+        throw new TRPCError({ code: 'FORBIDDEN' })
+      }
       return prisma.comment.findMany({
         where: { ticketId: input.ticketId },
         include: { author: { select: { id: true, username: true, avatar: true } } },

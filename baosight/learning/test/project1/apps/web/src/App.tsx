@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient } from '@tanstack/react-query'
 import { trpc, trpcClient } from './api/trpc'
@@ -19,31 +20,60 @@ const queryClient = new QueryClient({
   },
 })
 
-export default function App() {
-  const user = useAuthStore((s) => s.user)
+function SessionRestore({ children }: { children: React.ReactNode }) {
+  const { user, accessToken, login, logout } = useAuthStore()
+  const meQuery = trpc.auth.me.useQuery(undefined, {
+    enabled: !!accessToken && !user,
+    retry: false,
+  })
 
-  if (!user) {
+  useEffect(() => {
+    if (meQuery.data) {
+      login(meQuery.data as any, accessToken!, useAuthStore.getState().refreshToken!)
+    }
+  }, [meQuery.data])
+
+  useEffect(() => {
+    if (meQuery.error) {
+      logout()
+    }
+  }, [meQuery.error])
+
+  if (accessToken && !user && meQuery.isLoading) {
     return (
-      <trpc.Provider client={trpcClient} queryClient={queryClient}>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </trpc.Provider>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0a0e17' }}>
+        <div className="skeleton" style={{ width: 200, height: 40 }} />
+      </div>
     )
   }
 
+  return <>{children}</>
+}
+
+export default function App() {
+  const user = useAuthStore((s) => s.user)
+  const accessToken = useAuthStore((s) => s.accessToken)
+
   return (
     <trpc.Provider client={trpcClient} queryClient={queryClient}>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/tickets/new" element={<TicketNewPage />} />
-          <Route path="/tickets/:id" element={<TicketDetailPage />} />
-          {user.role === 'ADMIN' && <Route path="/admin/users" element={<AdminUsersPage />} />}
-        </Route>
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
-      </Routes>
+      <SessionRestore>
+        {!user ? (
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        ) : (
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/tickets/new" element={<TicketNewPage />} />
+              <Route path="/tickets/:id" element={<TicketDetailPage />} />
+              {user.role === 'ADMIN' && <Route path="/admin/users" element={<AdminUsersPage />} />}
+            </Route>
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        )}
+      </SessionRestore>
     </trpc.Provider>
   )
 }

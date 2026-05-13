@@ -1,13 +1,24 @@
 import jwt from 'jsonwebtoken'
 
-const SECRET = process.env.JWT_SECRET || 'dev-secret'
-const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'dev-refresh-secret'
+function getSecret(name: string): string {
+  const value = process.env[name]
+  if (!value) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error(`Missing required env var: ${name}`)
+    }
+    return name === 'JWT_SECRET' ? 'dev-secret' : 'dev-refresh-secret'
+  }
+  return value
+}
 
-export function signAccessToken(payload: { userId: string; role: string }) {
+const SECRET = getSecret('JWT_SECRET')
+const REFRESH_SECRET = getSecret('JWT_REFRESH_SECRET')
+
+export function signAccessToken(payload: { userId: string; role: string; tokenVersion?: number }) {
   return jwt.sign(payload, SECRET, { expiresIn: '15m' })
 }
 
-export function signRefreshToken(payload: { userId: string }) {
+export function signRefreshToken(payload: { userId: string; tokenVersion: number }) {
   return jwt.sign(payload, REFRESH_SECRET, { expiresIn: '7d' })
 }
 
@@ -16,5 +27,5 @@ export function verifyAccessToken(token: string) {
 }
 
 export function verifyRefreshToken(token: string) {
-  return jwt.verify(token, REFRESH_SECRET) as { userId: string }
+  return jwt.verify(token, REFRESH_SECRET) as { userId: string; tokenVersion: number }
 }

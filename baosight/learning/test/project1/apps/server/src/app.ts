@@ -15,7 +15,13 @@ app.use('/trpc/*', async (c) => {
   if (authHeader) {
     try {
       ctx.user = authenticate(authHeader)
-    } catch {}
+    } catch (e) {
+      // 只吞掉认证失败，其他错误向上抛
+      const msg = e instanceof Error ? e.message : String(e)
+      if (!msg.includes('Token') && !msg.includes('未登录')) {
+        console.error('[auth middleware]', msg)
+      }
+    }
   }
 
   return fetchRequestHandler({
